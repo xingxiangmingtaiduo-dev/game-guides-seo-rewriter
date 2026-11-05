@@ -16,7 +16,7 @@ For every new request to generate an SEO article from a source document, ask thi
 
 请用 SEO Docx Rewriter 处理这篇文档：
 
-1. 输出 SEO 版 DOCX，同时输出为繁体中文、英语、葡萄牙语、西班牙语、泰语、印尼语和越南语，每种语言分别生成 DOCX
+1. 输出 SEO 版 DOCX，同时输出为繁体中文、英语、葡萄牙语、西班牙语、印尼语、越南语、泰语、日语和韩语，每种语言分别生成 DOCX
 2. 保留原文图片
 3. 正文控制在 500-600 字
 4. 主关键词为“XXX”（可以不写）

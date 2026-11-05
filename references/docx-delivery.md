@@ -40,7 +40,7 @@ Paragraph explaining the same feature or step shown by the source image.
 6. Run `scripts/build_docx.py`. If the source contains images, pass `--source-docx`.
 7. Run `scripts/build_markdown.py` with the same article package. Pass `--source-docx` so the Markdown copy receives extracted image assets and relative links.
 8. Require both builders' post-save structural verification to pass before delivery.
-9. For Traditional Chinese, English, Portuguese, Spanish, Thai, Indonesian, or Vietnamese output, set `Output Language` in `SEO Metadata` before building so headings, metadata labels, and captions stay consistent.
+9. For Traditional Chinese, English, Portuguese, Spanish, Indonesian, Vietnamese, Thai, Japanese, or Korean output, set `Output Language` in `SEO Metadata` before building so headings, metadata labels, and captions stay consistent.
 
 Keep `Image Plan` internal throughout this workflow. The builder reads it for validation and image metadata but does not place it in the final Word document.
 
@@ -70,7 +70,7 @@ python scripts/build_docx.py --article-package article.md --source-docx source.d
 - Rejects missing, duplicated, swapped, or out-of-range source-image markers.
 - Applies mapped image-plan alt text to the corresponding Word image metadata.
 - Normalizes a conclusion heading such as `Conclusion + CTA`, `结语与 CTA`, or `結語與 CTA` to a clean language-appropriate conclusion title while keeping the CTA paragraph.
-- Appends a localized Discord community invitation after the conclusion CTA. Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/Agkk96vcfA`.
+- Appends a localized Discord community invitation after the conclusion CTA. Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/ugphone-official`.
 - Writes the visible Discord URL as a clickable external Word hyperlink and verifies that hyperlink after reopening the document.
 - Reopens the generated `.docx` and verifies its image count and image binary order before reporting success.
 

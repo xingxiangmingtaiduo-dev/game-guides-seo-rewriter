@@ -27,6 +27,8 @@ LANGUAGE_SLUG_SUFFIXES = {
     "thai": "th",
     "indonesian": "id",
     "vietnamese": "vi",
+    "japanese": "ja",
+    "korean": "ko",
 }
 
 
@@ -36,7 +38,7 @@ def localized_slug(slug: str, output_language: str) -> str:
     suffix = LANGUAGE_SLUG_SUFFIXES.get(normalized_language)
     if not suffix:
         return slug
-    base = re.sub(r"-(?:cn|tw|en|pt|es|th|id|vi)$", "", slug.strip().lower())
+    base = re.sub(r"-(?:cn|tw|en|pt|es|th|id|vi|ja|ko)$", "", slug.strip().lower())
     return f"{base}-{suffix}" if base else suffix
 
 
@@ -76,6 +78,18 @@ def normalize_output_language(value: str) -> str:
         "vietnamese": "vietnamese",
         "tiếng việt": "vietnamese",
         "tieng viet": "vietnamese",
+        "ja": "japanese",
+        "ja-jp": "japanese",
+        "japanese": "japanese",
+        "日本語": "japanese",
+        "日语": "japanese",
+        "日語": "japanese",
+        "ko": "korean",
+        "ko-kr": "korean",
+        "korean": "korean",
+        "한국어": "korean",
+        "韩语": "korean",
+        "韓語": "korean",
     }
     return aliases.get(normalized, normalized or "english")
 
@@ -219,19 +233,53 @@ def get_language_pack(output_language: str):
             "appendix_note": "Các hình này đến từ tài liệu nguồn nhưng không được đặt trong luồng bài viết chính.",
             "appendix_images": "Hình ảnh phụ lục",
         },
+        "japanese": {
+            "introduction": "はじめに",
+            "conclusion": "まとめ",
+            "metadata_heading": "SEO情報",
+            "metadata_field": "項目",
+            "metadata_value": "内容",
+            "title_subtitle": "SEO記事パッケージから生成し、元の画像を内容に対応する位置に保持しています。",
+            "source_screenshots": "元のスクリーンショット",
+            "source_caption_prefix": "元画像",
+            "image_plan": "画像プラン",
+            "image_label": "画像",
+            "image_alt": "代替テキスト",
+            "image_purpose": "用途",
+            "additional_source_screenshots": "追加の元画像",
+            "appendix_note": "これらの画像は元の文書に含まれていましたが、記事本文には配置されていません。",
+            "appendix_images": "付録画像",
+        },
+        "korean": {
+            "introduction": "소개",
+            "conclusion": "결론",
+            "metadata_heading": "SEO 정보",
+            "metadata_field": "항목",
+            "metadata_value": "내용",
+            "title_subtitle": "SEO 기사 패키지에서 생성했으며 원본 이미지를 관련 내용 위치에 유지했습니다.",
+            "source_screenshots": "원본 스크린샷",
+            "source_caption_prefix": "원본 이미지",
+            "image_plan": "이미지 계획",
+            "image_label": "이미지",
+            "image_alt": "대체 텍스트",
+            "image_purpose": "용도",
+            "additional_source_screenshots": "추가 원본 이미지",
+            "appendix_note": "이 이미지는 원본 문서에 포함되어 있지만 기사 본문에는 배치되지 않았습니다.",
+            "appendix_images": "부록 이미지",
+        },
     }
     community_packs = {
         "traditional_chinese": {
             "community_line_1": "想要更多福利、遊戲攻略和最新資訊？👉加入我們的 Discord！",
             "community_line_2": "超多實用內容、專屬福利只在社群內更新",
             "community_link_label": "🔗邀請連結：",
-            "community_url": "https://discord.gg/Agkk96vcfA",
+            "community_url": "https://discord.gg/ugphone-official",
         },
         "english": {
             "community_line_1": "Want more rewards, game guides, and the latest updates? 👉 Join our Discord!",
             "community_line_2": "Useful tips and exclusive community benefits are updated only in our server.",
             "community_link_label": "🔗 Invitation link:",
-            "community_url": "https://discord.gg/Agkk96vcfA",
+            "community_url": "https://discord.gg/ugphone-official",
         },
         "portuguese": {
             "community_line_1": "Quer mais benefícios, guias de jogos e as últimas novidades? 👉 Entre no nosso Discord!",
@@ -249,19 +297,31 @@ def get_language_pack(output_language: str):
             "community_line_1": "อยากรับสิทธิพิเศษ คู่มือเกม และข่าวสารล่าสุดเพิ่มเติมไหม? 👉 เข้าร่วม Discord ของเรา!",
             "community_line_2": "เคล็ดลับและสิทธิพิเศษเฉพาะจะอัปเดตภายในชุมชนเท่านั้น",
             "community_link_label": "🔗 ลิงก์เชิญ:",
-            "community_url": "https://discord.gg/Agkk96vcfA",
+            "community_url": "https://discord.gg/ugphone-official",
         },
         "indonesian": {
             "community_line_1": "Ingin mendapatkan lebih banyak benefit, panduan game, dan info terbaru? 👉 Bergabunglah dengan Discord kami!",
             "community_line_2": "Tips bermanfaat dan benefit eksklusif hanya diperbarui di dalam komunitas.",
             "community_link_label": "🔗 Tautan undangan:",
-            "community_url": "https://discord.gg/Agkk96vcfA",
+            "community_url": "https://discord.gg/ugphone-official",
         },
         "vietnamese": {
             "community_line_1": "Bạn muốn nhận thêm quyền lợi, hướng dẫn game và tin tức mới nhất? 👉 Tham gia Discord của chúng tôi!",
             "community_line_2": "Nhiều mẹo hữu ích và quyền lợi độc quyền chỉ được cập nhật trong cộng đồng.",
             "community_link_label": "🔗 Liên kết mời:",
-            "community_url": "https://discord.gg/Agkk96vcfA",
+            "community_url": "https://discord.gg/ugphone-official",
+        },
+        "japanese": {
+            "community_line_1": "もっと多くの特典、ゲーム攻略、最新情報を入手したいですか？👉 Discordに参加しましょう！",
+            "community_line_2": "役立つ情報や限定特典はコミュニティ内でのみ更新されます。",
+            "community_link_label": "🔗 招待リンク：",
+            "community_url": "https://discord.gg/ugphone-official",
+        },
+        "korean": {
+            "community_line_1": "더 많은 혜택, 게임 공략, 최신 소식을 원하시나요? 👉 Discord에 참여하세요!",
+            "community_line_2": "유용한 정보와 전용 혜택은 커뮤니티에서만 업데이트됩니다.",
+            "community_link_label": "🔗 초대 링크:",
+            "community_url": "https://discord.gg/ugphone-official",
         },
     }
     selected = dict(packs.get(language, packs["english"]))
@@ -700,7 +760,7 @@ def add_section_blocks(doc: Document, section, labels: dict, source_images_by_in
     if section["title"] == "__INTRO__":
         heading_text = labels["introduction"]
     elif re.fullmatch(
-        r"(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận)",
+        r"(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận|まとめ|결론)",
         section["title"],
         re.IGNORECASE,
     ):

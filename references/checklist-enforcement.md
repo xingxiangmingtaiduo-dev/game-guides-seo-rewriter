@@ -19,14 +19,14 @@ The final package should pass these shared rules unless the user explicitly asks
 - If `SEO Metadata` contains `Body Length Target`, use that range instead of the default.
 - If no explicit range is set, use the `1500-1800` target band by default.
 - If `SEO Metadata` contains `Output Language`, the validator should use the matching length metric automatically.
-- Supported delivery languages are Traditional Chinese, English, Portuguese, Spanish, Thai, Indonesian, and Vietnamese. Traditional Chinese uses CJK-character length, Thai uses Thai-script character length, and the other supported Latin-script languages use Unicode-aware word length.
-- Introduction and conclusion should both be substantial. For Chinese, roughly 150-260 CJK characters is a useful validation band. For Thai, use a shorter 90-260 Thai-script-character band when the total requested article is only 500-600 Thai characters so the opening and closing do not consume the whole brief.
+- Supported delivery languages are Traditional Chinese, English, Portuguese, Spanish, Indonesian, Vietnamese, Thai, Japanese, and Korean. Traditional Chinese, Japanese, and Korean use their respective script-character counts, Thai uses Thai-script character length, and the supported Latin-script languages use Unicode-aware word length.
+- Introduction and conclusion should both be substantial. For Traditional Chinese, Japanese, and Korean, roughly 150-260 script characters is a useful validation band. For Thai, use a shorter 90-260 Thai-script-character band when the total requested article is only 500-600 Thai characters so the opening and closing do not consume the whole brief.
 - Plan 6 to 10 images by default. A source document with more than 10 required images may exceed this range only when the plan maps every preserved image as one complete consecutive `Source Image: 1..N` sequence.
 - Every image alt text should describe the image and be unique. Only one or two relevant alt texts should normally contain the exact primary keyword.
 - Include UgPhone pain-point analysis and at least one practical value or step-by-step section.
 - End with a clear CTA.
 - Keep the conclusion heading clean: use `Conclusion`, `结语`, `結語`, or the natural output-language equivalent without adding `CTA` to the heading.
-- Slug should be lowercase with hyphens and end in the output language suffix: Simplified Chinese `-cn`, Traditional Chinese `-tw`, English `-en`, Portuguese `-pt`, Spanish `-es`, Thai `-th`, Indonesian `-id`, or Vietnamese `-vi`.
+- Slug should be lowercase with hyphens and end in the output language suffix: Simplified Chinese `-cn`, Traditional Chinese `-tw`, English `-en`, Portuguese `-pt`, Spanish `-es`, Indonesian `-id`, Vietnamese `-vi`, Thai `-th`, Japanese `-ja`, or Korean `-ko`.
 - Meta description should stay in the `120-160` character band.
 - Avoid competitor comparisons and price mentions.
 - Keep the Markdown structure valid and predictable.
@@ -114,7 +114,7 @@ python scripts/validate_article_package.py --article-package article.md --profil
 - Confirm that the public Markdown includes language-appropriate introduction and conclusion headings.
 - Replace every source marker with a relative image link and extract images to the paired assets folder.
 - Reject output containing `Image Plan`, `SOURCE_IMAGE`, missing image links, or altered image order.
-- Confirm that the final Markdown invitation uses `FhSaQfq6rJ` only for Portuguese and Spanish, and `Agkk96vcfA` for the other supported languages.
+- Confirm that the final Markdown invitation uses `FhSaQfq6rJ` only for Portuguese and Spanish, and `ugphone-official` for the other supported languages.
 
 ### Description too short or too long
 

@@ -8,7 +8,7 @@ from docx import Document
 
 from build_docx import build_docx, get_language_pack, localized_slug, normalize_output_language
 from build_markdown import build_markdown
-from validate_article_package import count_words, normalize_output_language as normalize_validator_language
+from validate_article_package import count_japanese, count_korean, count_words, normalize_output_language as normalize_validator_language
 from validate_article_package import parse_article_package, validate
 
 
@@ -20,6 +20,8 @@ LANGUAGES = {
     "Thai": ("thai", "บทนำ", "สรุป", "ข้อมูล SEO"),
     "Indonesian": ("indonesian", "Pendahuluan", "Kesimpulan", "Metadata SEO"),
     "Vietnamese": ("vietnamese", "Giới thiệu", "Kết luận", "Thông tin SEO"),
+    "Japanese": ("japanese", "はじめに", "まとめ", "SEO情報"),
+    "Korean": ("korean", "소개", "결론", "SEO 정보"),
 }
 
 ALIASES = {
@@ -30,6 +32,8 @@ ALIASES = {
     "ภาษาไทย": "thai",
     "Bahasa Indonesia": "indonesian",
     "Tiếng Việt": "vietnamese",
+    "日本語": "japanese",
+    "한국어": "korean",
 }
 
 VALIDATION_TEXT = {
@@ -40,6 +44,8 @@ VALIDATION_TEXT = {
     "Thai": ("Test คือเกมอะไร?", "ใช้ UgPhone อย่างไร?", "สรุป", "ดาวน์โหลด UgPhone และขอทดลองใช้ฟรี"),
     "Indonesian": ("Apa itu Test?", "Cara menggunakan UgPhone?", "Kesimpulan", "unduh UgPhone dan minta uji coba gratis"),
     "Vietnamese": ("Test là gì?", "Cách dùng UgPhone?", "Kết luận", "tải UgPhone và dùng thử miễn phí"),
+    "Japanese": ("Testとは？", "UgPhoneの使い方", "まとめ", "UgPhoneをダウンロードして無料体験を始める"),
+    "Korean": ("Test는 어떤 게임인가?", "UgPhone 사용법", "결론", "UgPhone을 다운로드하고 무료 체험 시작"),
 }
 
 
@@ -53,6 +59,8 @@ def article_package(language: str) -> str:
         "Thai": "th",
         "Indonesian": "id",
         "Vietnamese": "vi",
+        "Japanese": "ja",
+        "Korean": "ko",
     }[language]
     return f"""# Title
 
@@ -111,6 +119,8 @@ Run a short session and check the result.
 def main() -> None:
     vietnamese_sample = "Hướng dẫn tiếng Việt giúp người chơi kiểm tra kết nối và phần thưởng."
     assert count_words(vietnamese_sample) == 14, count_words(vietnamese_sample)
+    assert count_japanese("ゲーム攻略を確認する") == 10
+    assert count_korean("게임 공략을 확인한다") == 9
     for alias, normalized in ALIASES.items():
         assert normalize_output_language(alias) == normalized
         assert normalize_validator_language(alias) == normalized
@@ -129,6 +139,8 @@ def main() -> None:
                 "thai": "th",
                 "indonesian": "id",
                 "vietnamese": "vi",
+                "japanese": "ja",
+                "korean": "ko",
             }[normalized]
             assert localized_slug("multilingual-smoke-test", language) == f"multilingual-smoke-test-{expected_suffix}"
             assert labels["introduction"] == introduction
@@ -137,10 +149,10 @@ def main() -> None:
             expected_community_url = (
                 "https://discord.gg/FhSaQfq6rJ"
                 if normalized in {"portuguese", "spanish"}
-                else "https://discord.gg/Agkk96vcfA"
+                else "https://discord.gg/ugphone-official"
             )
             wrong_community_url = (
-                "https://discord.gg/Agkk96vcfA"
+                "https://discord.gg/ugphone-official"
                 if normalized in {"portuguese", "spanish"}
                 else "https://discord.gg/FhSaQfq6rJ"
             )
@@ -190,7 +202,7 @@ def main() -> None:
             }
             assert expected_community_url in hyperlink_targets
 
-    print("PASS: 7 multilingual DOCX/Markdown language packs with localized Discord invitations")
+    print("PASS: 9 multilingual DOCX/Markdown language packs with localized Discord invitations")
 
 
 if __name__ == "__main__":

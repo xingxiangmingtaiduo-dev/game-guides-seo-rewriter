@@ -86,7 +86,7 @@ def parse_article_package(md_text: str):
     if paragraphs:
         intro = paragraphs[1] if paragraphs and paragraphs[0].startswith("# ") and len(paragraphs) > 1 else paragraphs[0]
     conclusion_match = re.search(
-        r"^##\s+(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận)\s*$",
+        r"^##\s+(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận|まとめ|결론)\s*$",
         article_text,
         re.IGNORECASE | re.MULTILINE,
     )
@@ -115,6 +115,14 @@ def count_words(text: str) -> int:
 
 def count_thai(text: str) -> int:
     return len(re.findall(r"[\u0e01-\u0e3a\u0e40-\u0e4e]", text))
+
+
+def count_japanese(text: str) -> int:
+    return len(re.findall(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]", text))
+
+
+def count_korean(text: str) -> int:
+    return len(re.findall(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7af]", text))
 
 
 def normalize_output_language(value: str) -> str:
@@ -146,9 +154,17 @@ def normalize_output_language(value: str) -> str:
         "繁体中文": "traditional_chinese",
         "繁體中文": "traditional_chinese",
         "ja": "japanese",
+        "ja-jp": "japanese",
         "japanese": "japanese",
+        "日本語": "japanese",
+        "日语": "japanese",
+        "日語": "japanese",
         "ko": "korean",
+        "ko-kr": "korean",
         "korean": "korean",
+        "한국어": "korean",
+        "韩语": "korean",
+        "韓語": "korean",
         "th": "thai",
         "thai": "thai",
         "ภาษาไทย": "thai",
@@ -168,6 +184,10 @@ def normalize_output_language(value: str) -> str:
 def choose_length_metric(language: str) -> str:
     if language == "thai":
         return "thai"
+    if language == "japanese":
+        return "japanese"
+    if language == "korean":
+        return "korean"
     return "word" if language in {"english", "spanish", "portuguese", "french", "german", "italian", "indonesian", "vietnamese"} else "cjk"
 
 
@@ -180,6 +200,8 @@ LANGUAGE_SLUG_SUFFIXES = {
     "thai": "th",
     "indonesian": "id",
     "vietnamese": "vi",
+    "japanese": "ja",
+    "korean": "ko",
 }
 
 
@@ -188,6 +210,10 @@ def count_length_units(text: str, metric: str) -> int:
         return count_words(text)
     if metric == "thai":
         return count_thai(text)
+    if metric == "japanese":
+        return count_japanese(text)
+    if metric == "korean":
+        return count_korean(text)
     return count_cjk(text)
 
 
@@ -405,7 +431,7 @@ def validate(data: dict, profile: str):
         h2
         for h2 in h2s
         if re.fullmatch(
-            r"(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận)",
+            r"(?:Conclusion(?:\s*\+\s*CTA)?|Conclusão|Conclusión|结语(?:与\s*CTA)?|結語(?:與\s*CTA)?|结论(?:与\s*CTA)?|結論(?:與\s*CTA)?|สรุป|Kesimpulan|Kết luận|まとめ|결론)",
             h2,
             re.IGNORECASE,
         )
@@ -530,6 +556,12 @@ def validate(data: dict, profile: str):
             "UgPhone hỗ trợ",
             "dùng UgPhone",
             "Cách dùng UgPhone",
+            "UgPhoneの使い方",
+            "UgPhoneを使う",
+            "UgPhoneのメリット",
+            "UgPhone 사용법",
+            "UgPhone 사용",
+            "UgPhone의 장점",
         ],
     )
     add_check("ugphone_value_section", has_ugphone_value, "UgPhone value section scan")
@@ -537,33 +569,33 @@ def validate(data: dict, profile: str):
     if effective_profile == "game-guide":
         add_check(
             "core_topic_section",
-            heading_matches_any(h2s, ["What is", "Que es", "Qué es", "O que e", "What Is", "什么是", "什麼是", "是什么", "是什麼", "คืออะไร", "เกมอะไร", "Apa itu", "là gì", "hoạt động thế nào", "ทำงานอย่างไร", "模式差在哪裡"]),
+            heading_matches_any(h2s, ["What is", "Que es", "Qué es", "O que e", "What Is", "什么是", "什麼是", "是什么", "是什麼", "คืออะไร", "เกมอะไร", "Apa itu", "là gì", "hoạt động thế nào", "ทำงานอย่างไร", "とは", "どんなゲーム", "무엇인가", "어떤 게임", "模式差在哪裡"]),
             "Game topic section scan",
         )
         add_check(
             "main_action_section",
-            heading_matches_any(h2s, ["How to", "Guide", "Tips", "AFK", "Farm", "Como", "Cómo", "Guia", "Guía", "攻略", "挂机", "掛機", "如何", "教学", "教學", "อย่างไร", "วิธี", "Cara", "Panduan", "Bagaimana", "Cách", "Hướng dẫn", "Làm thế nào"]),
+            heading_matches_any(h2s, ["How to", "Guide", "Tips", "AFK", "Farm", "Como", "Cómo", "Guia", "Guía", "攻略", "挂机", "掛機", "如何", "教学", "教學", "อย่างไร", "วิธี", "Cara", "Panduan", "Bagaimana", "Cách", "Hướng dẫn", "Làm thế nào", "方法", "やり方", "使い方", "ガイド", "공략", "방법", "사용법"]),
             "Gameplay or action section scan",
         )
         add_check(
             "ugphone_tutorial_or_flow",
-            heading_matches_any(h2s, ["UgPhone", "How to Use UgPhone", "Como usar UgPhone", "Cómo usar UgPhone", "使用 UgPhone", "使用UgPhone", "如何使用 UgPhone", "ใช้ UgPhone", "Menggunakan UgPhone", "Cara menggunakan UgPhone", "Dùng UgPhone", "Cách dùng UgPhone"]),
+            heading_matches_any(h2s, ["UgPhone", "How to Use UgPhone", "Como usar UgPhone", "Cómo usar UgPhone", "使用 UgPhone", "使用UgPhone", "如何使用 UgPhone", "ใช้ UgPhone", "Menggunakan UgPhone", "Cara menggunakan UgPhone", "Dùng UgPhone", "Cách dùng UgPhone", "UgPhoneの使い方", "UgPhoneを使う", "UgPhone 사용법", "UgPhone 사용"]),
             "UgPhone game workflow scan",
         )
     else:
         add_check(
             "core_topic_section",
-            heading_matches_any(h2s, ["What is", "Why", "Que es", "Qué es", "Por que", "Por qué", "为什么", "為什麼"]),
+            heading_matches_any(h2s, ["What is", "Why", "Que es", "Qué es", "Por que", "Por qué", "为什么", "為什麼", "とは", "なぜ", "무엇인가", "왜"]),
             "Product-tech topic section scan",
         )
         add_check(
             "main_action_section",
-            heading_matches_any(h2s, ["Key Features", "How It Works", "Main Use Cases", "Step-by-Step Setup", "How to Use", "Caracteristicas", "Características", "Como funciona", "Cómo funciona", "Casos de uso", "使用方法"]),
+            heading_matches_any(h2s, ["Key Features", "How It Works", "Main Use Cases", "Step-by-Step Setup", "How to Use", "Caracteristicas", "Características", "Como funciona", "Cómo funciona", "Casos de uso", "使用方法", "主な機能", "仕組み", "使い方", "주요 기능", "작동 방식", "사용법"]),
             "Feature or workflow section scan",
         )
         add_check(
             "ugphone_tutorial_or_flow",
-            heading_matches_any(h2s, ["UgPhone", "How to Use UgPhone", "Step-by-Step Setup", "Why Use UgPhone", "Como usar UgPhone", "Cómo usar UgPhone", "Por que usar UgPhone", "Por qué usar UgPhone", "使用 UgPhone"]),
+            heading_matches_any(h2s, ["UgPhone", "How to Use UgPhone", "Step-by-Step Setup", "Why Use UgPhone", "Como usar UgPhone", "Cómo usar UgPhone", "Por que usar UgPhone", "Por qué usar UgPhone", "使用 UgPhone", "UgPhoneの使い方", "UgPhoneを使う理由", "UgPhone 사용법", "UgPhone을 사용하는 이유"]),
             "UgPhone product-tech workflow scan",
         )
 
@@ -571,7 +603,7 @@ def validate(data: dict, profile: str):
         "cta_present",
         bool(
             re.search(
-                r"try ugphone|download|free|free trial|descarga|descargar|prueba gratis|prueba gratuita|baixar|teste gratis|teste gratuito|ดาวน์โหลด|ทดลองใช้ฟรี|unduh|download ugphone|uji coba gratis|coba gratis|tải xuống|tải ugphone|dùng thử miễn phí|trải nghiệm miễn phí|\u514d\u8d39\u4f53\u9a8c|\u514d\u8cbb\u8a66\u7528|\u7acb\u5373\u4e0b\u8f7d|\u7acb\u5373\u4e0b\u8f09|\u9a6c\u4e0a\u8bd5\u7528|\u99ac\u4e0a\u8a66\u7528",
+                r"try ugphone|download|free|free trial|descarga|descargar|prueba gratis|prueba gratuita|baixar|teste gratis|teste gratuito|ดาวน์โหลด|ทดลองใช้ฟรี|unduh|download ugphone|uji coba gratis|coba gratis|tải xuống|tải ugphone|dùng thử miễn phí|trải nghiệm miễn phí|無料体験|ダウンロード|무료 체험|다운로드|\u514d\u8d39\u4f53\u9a8c|\u514d\u8cbb\u8a66\u7528|\u7acb\u5373\u4e0b\u8f7d|\u7acb\u5373\u4e0b\u8f09|\u9a6c\u4e0a\u8bd5\u7528|\u99ac\u4e0a\u8a66\u7528",
                 article_text,
                 re.IGNORECASE,
             )
@@ -623,7 +655,7 @@ def validate(data: dict, profile: str):
             longest_marker_run = max(longest_marker_run, current_marker_run)
         else:
             current_marker_run = 0
-    conclusion_positions = [idx for idx, line in enumerate(article_lines) if re.match(r"^##\s+(Conclusion|Conclusão|Conclusión|结语|結語|结论|結論|สรุป|Kesimpulan|Kết luận)\s*$", line, re.IGNORECASE)]
+    conclusion_positions = [idx for idx, line in enumerate(article_lines) if re.match(r"^##\s+(Conclusion|Conclusão|Conclusión|结语|結語|结论|結論|สรุป|Kesimpulan|Kết luận|まとめ|결론)\s*$", line, re.IGNORECASE)]
     last_marker_line = max((idx for idx, line in enumerate(article_lines) if re.fullmatch(r"\s*<!--\s*SOURCE_IMAGE\s*:\s*\d+\s*-->\s*", line, re.IGNORECASE)), default=-1)
     markers_before_conclusion = not conclusion_positions or last_marker_line < conclusion_positions[0]
     add_check(

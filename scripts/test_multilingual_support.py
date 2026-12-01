@@ -146,16 +146,17 @@ def main() -> None:
             assert labels["introduction"] == introduction
             assert labels["conclusion"] == conclusion
             assert labels["metadata_heading"] == metadata_heading
-            expected_community_url = (
-                "https://discord.gg/FhSaQfq6rJ"
-                if normalized in {"portuguese", "spanish"}
-                else "https://discord.gg/ugphone-official"
-            )
-            wrong_community_url = (
-                "https://discord.gg/ugphone-official"
-                if normalized in {"portuguese", "spanish"}
-                else "https://discord.gg/FhSaQfq6rJ"
-            )
+            community_urls = {
+                "english": "https://discord.gg/BABNkz9RuE",
+                "portuguese": "https://discord.gg/FhSaQfq6rJ",
+                "spanish": "https://discord.gg/FhSaQfq6rJ",
+            }
+            expected_community_url = community_urls.get(normalized, "https://discord.gg/ugphone-official")
+            wrong_community_urls = {
+                "https://discord.gg/BABNkz9RuE",
+                "https://discord.gg/FhSaQfq6rJ",
+                "https://discord.gg/ugphone-official",
+            } - {expected_community_url}
             assert labels["community_url"] == expected_community_url
 
             package = root / f"{normalized}.md"
@@ -191,9 +192,10 @@ def main() -> None:
             assert "Image Plan" not in docx_text and "Image Plan" not in markdown_text
             assert labels["community_line_1"] in docx_text and labels["community_line_2"] in docx_text
             assert labels["community_line_1"] in markdown_text and labels["community_line_2"] in markdown_text
-            assert expected_community_url in docx_text and wrong_community_url not in docx_text
+            assert expected_community_url in docx_text
+            assert all(url not in docx_text for url in wrong_community_urls)
             assert f"[{expected_community_url}]({expected_community_url})" in markdown_text
-            assert wrong_community_url not in markdown_text
+            assert all(url not in markdown_text for url in wrong_community_urls)
 
             hyperlink_targets = {
                 rel.target_ref

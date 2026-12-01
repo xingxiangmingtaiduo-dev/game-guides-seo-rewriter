@@ -279,7 +279,7 @@ def get_language_pack(output_language: str):
             "community_line_1": "Want more rewards, game guides, and the latest updates? 👉 Join our Discord!",
             "community_line_2": "Useful tips and exclusive community benefits are updated only in our server.",
             "community_link_label": "🔗 Invitation link:",
-            "community_url": "https://discord.gg/ugphone-official",
+            "community_url": "https://discord.gg/BABNkz9RuE",
         },
         "portuguese": {
             "community_line_1": "Quer mais benefícios, guias de jogos e as últimas novidades? 👉 Entre no nosso Discord!",
@@ -572,7 +572,7 @@ def validate_package_layout(md_text: str):
             headings.append((index, line))
     bad = []
     for index, line in headings:
-        if len(line.strip()) > 100 or re.search(r"[.!?؟。！？][^\s]", line):
+        if len(line.strip()) > 100 or re.search(r"(?:[!?؟。！？]|\.(?!\d))[^\s]", line):
             bad.append(line.strip())
         if index + 1 < len(lines) and lines[index + 1].strip():
             bad.append(line.strip())

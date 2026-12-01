@@ -114,7 +114,7 @@ python scripts/validate_article_package.py --article-package article.md --profil
 - Confirm that the public Markdown includes language-appropriate introduction and conclusion headings.
 - Replace every source marker with a relative image link and extract images to the paired assets folder.
 - Reject output containing `Image Plan`, `SOURCE_IMAGE`, missing image links, or altered image order.
-- Confirm that the final Markdown invitation uses `FhSaQfq6rJ` only for Portuguese and Spanish, and `ugphone-official` for the other supported languages.
+- Confirm that the final Markdown invitation uses `BABNkz9RuE` only for English, `FhSaQfq6rJ` only for Portuguese and Spanish, and `ugphone-official` for the other supported languages.
 
 ### Description too short or too long
 

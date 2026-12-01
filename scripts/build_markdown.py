@@ -97,7 +97,7 @@ def validate_package_layout(md_text: str):
             in_article = False
         if not in_article or not re.match(r"^#{1,6}\s+\S", line):
             continue
-        if len(line.strip()) > 100 or re.search(r"[.!?؟。！？][^\s]", line):
+        if len(line.strip()) > 100 or re.search(r"(?:[!?؟。！？]|\.(?!\d))[^\s]", line):
             bad.append(line.strip())
         if index + 1 < len(lines) and lines[index + 1].strip():
             bad.append(line.strip())

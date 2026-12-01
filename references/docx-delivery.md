@@ -70,7 +70,7 @@ python scripts/build_docx.py --article-package article.md --source-docx source.d
 - Rejects missing, duplicated, swapped, or out-of-range source-image markers.
 - Applies mapped image-plan alt text to the corresponding Word image metadata.
 - Normalizes a conclusion heading such as `Conclusion + CTA`, `结语与 CTA`, or `結語與 CTA` to a clean language-appropriate conclusion title while keeping the CTA paragraph.
-- Appends a localized Discord community invitation after the conclusion CTA. Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/ugphone-official`.
+- Appends a localized Discord community invitation after the conclusion CTA. English uses `https://discord.gg/BABNkz9RuE`; Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/ugphone-official`.
 - Writes the visible Discord URL as a clickable external Word hyperlink and verifies that hyperlink after reopening the document.
 - Reopens the generated `.docx` and verifies its image count and image binary order before reporting success.
 

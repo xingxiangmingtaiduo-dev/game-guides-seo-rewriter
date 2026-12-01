@@ -457,7 +457,9 @@ def validate(data: dict, profile: str):
     )
 
     intro_count = count_length_units(data["intro"], length_metric)
-    if length_metric == "word":
+    if body_target[1] <= 600 and length_metric != "word":
+        intro_lower, intro_upper = (50, 180)
+    elif length_metric == "word":
         intro_lower, intro_upper = (70, 220)
     elif length_metric == "thai":
         intro_lower, intro_upper = (90, 260)
@@ -466,7 +468,9 @@ def validate(data: dict, profile: str):
     add_check("intro_substantial", intro_lower <= intro_count <= intro_upper, f"Intro {length_metric} count: {intro_count}")
 
     conclusion_count = count_length_units(data["conclusion"], length_metric)
-    if length_metric == "word":
+    if body_target[1] <= 600 and length_metric != "word":
+        conclusion_lower, conclusion_upper = (50, 180)
+    elif length_metric == "word":
         conclusion_lower, conclusion_upper = (70, 220)
     elif length_metric == "thai":
         conclusion_lower, conclusion_upper = (90, 260)
@@ -630,7 +634,7 @@ def validate(data: dict, profile: str):
     heading_lines = [(idx, line) for idx, line in enumerate(article_lines) if re.match(r"^#{1,6}\s+\S", line)]
     merged_heading_lines = [
         line for _, line in heading_lines
-        if len(line.strip()) > 100 or re.search(r"[.!?؟。！？][^\s]", line)
+        if len(line.strip()) > 100 or re.search(r"(?:[!?؟。！？]|\.(?!\d))[^\s]", line)
     ]
     headings_with_bad_spacing = [
         line for idx, line in heading_lines

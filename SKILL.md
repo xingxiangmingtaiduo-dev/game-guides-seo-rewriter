@@ -97,6 +97,7 @@ When the source is a `.docx`:
 - Run `scripts/validate_article_package.py` before building.
 - Reject packages with merged heading/body lines, missing blank lines, mixed-language public text, duplicate or out-of-order source markers, or markers grouped away from their related text.
 - Deliver the requested `.docx` and a reader-facing `.md` by default when Word output is requested. Include the extracted image assets beside the Markdown file.
+- Append the localized two-line UgPhone trial promotion immediately before the localized Discord invitation. Keep both generated footer blocks outside the requested body-length count.
 - Keep the final response concise and link the actual output files.
 
 Do not modify this Skill during ordinary article generation. Change it only when a reproducible workflow defect is identified, then validate the change before using it for a new article.

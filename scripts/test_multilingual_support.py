@@ -24,6 +24,8 @@ LANGUAGES = {
     "Korean": ("korean", "소개", "결론", "SEO 정보"),
 }
 
+PROMOTION_URL = "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum"
+
 ALIASES = {
     "繁體中文": "traditional_chinese",
     "English": "english",
@@ -158,6 +160,7 @@ def main() -> None:
                 "https://discord.gg/ugphone-official",
             } - {expected_community_url}
             assert labels["community_url"] == expected_community_url
+            assert labels["promotion_url"] == PROMOTION_URL
 
             package = root / f"{normalized}.md"
             docx_path = root / f"{normalized}.docx"
@@ -190,8 +193,13 @@ def main() -> None:
             assert f'slug: "multilingual-smoke-test-{expected_suffix}"' in markdown_text
             assert f"multilingual-smoke-test-{expected_suffix}" in docx_text, docx_text
             assert "Image Plan" not in docx_text and "Image Plan" not in markdown_text
+            assert labels["promotion_line_1"] in docx_text and labels["promotion_link_text"] in docx_text
+            assert labels["promotion_line_1"] in markdown_text and labels["promotion_link_text"] in markdown_text
             assert labels["community_line_1"] in docx_text and labels["community_line_2"] in docx_text
             assert labels["community_line_1"] in markdown_text and labels["community_line_2"] in markdown_text
+            assert docx_text.find(labels["promotion_line_1"]) < docx_text.find(labels["community_line_1"])
+            assert markdown_text.find(labels["promotion_line_1"]) < markdown_text.find(labels["community_line_1"])
+            assert f'[{labels["promotion_link_text"]}]({PROMOTION_URL})' in markdown_text
             assert expected_community_url in docx_text
             assert all(url not in docx_text for url in wrong_community_urls)
             assert f"[{expected_community_url}]({expected_community_url})" in markdown_text
@@ -202,9 +210,10 @@ def main() -> None:
                 for rel in built_document.part.rels.values()
                 if rel.is_external and rel.reltype.endswith("/hyperlink")
             }
+            assert PROMOTION_URL in hyperlink_targets
             assert expected_community_url in hyperlink_targets
 
-    print("PASS: 9 multilingual DOCX/Markdown language packs with localized Discord invitations")
+    print("PASS: 9 multilingual DOCX/Markdown language packs with localized UgPhone promotions and Discord invitations")
 
 
 if __name__ == "__main__":

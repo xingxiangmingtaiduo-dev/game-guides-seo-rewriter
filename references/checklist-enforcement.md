@@ -33,7 +33,7 @@ The final package should pass these shared rules unless the user explicitly asks
 - Avoid stock AI phrases, duplicated sentences, repetitive section previews and recaps, excessive exact-match keywords, and mechanical transition chains.
 - Do not fabricate first-person experience or anecdotes as a shortcut to sounding human.
 - Deliver a reader-facing Markdown copy with preserved headings, emphasis, lists, and image positions. Keep Image Plan and source markers private.
-- Keep the editorial CTA in the conclusion, then let the public builders append the localized Discord invitation after it. This generated block is excluded from body-length validation.
+- Keep the editorial CTA in the conclusion, then let the public builders append the localized two-line UgPhone trial promotion followed by the localized Discord invitation. These generated footer blocks are excluded from body-length validation.
 
 ## Profile-specific expectations
 

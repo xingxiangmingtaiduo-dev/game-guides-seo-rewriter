@@ -270,54 +270,81 @@ def get_language_pack(output_language: str):
     }
     community_packs = {
         "traditional_chinese": {
+            "promotion_line_1": "📱手機休息，遊戲不停！試試 UgPhone 雲手機，讓遊戲在雲端 24 小時運行。",
+            "promotion_link_text": "🎁 領取 UgPhone 雲手機 4 小時免費試用",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "想要更多福利、遊戲攻略和最新資訊？👉加入我們的 Discord！",
             "community_line_2": "超多實用內容、專屬福利只在社群內更新",
             "community_link_label": "🔗邀請連結：",
             "community_url": "https://discord.gg/ugphone-official",
         },
         "english": {
+            "promotion_line_1": "📱 Give your phone a break while the game keeps running! Try UgPhone Cloud Phone and keep your game running in the cloud 24/7.",
+            "promotion_link_text": "🎁 Claim a 4-hour free trial of UgPhone Cloud Phone",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "Want more rewards, game guides, and the latest updates? 👉 Join our Discord!",
             "community_line_2": "Useful tips and exclusive community benefits are updated only in our server.",
             "community_link_label": "🔗 Invitation link:",
             "community_url": "https://discord.gg/BABNkz9RuE",
         },
         "portuguese": {
+            "promotion_line_1": "📱 Dê um descanso ao celular sem parar o jogo! Experimente o UgPhone Cloud Phone e mantenha seu jogo rodando na nuvem 24 horas por dia.",
+            "promotion_link_text": "🎁 Resgate um teste grátis de 4 horas do UgPhone Cloud Phone",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "Quer mais benefícios, guias de jogos e as últimas novidades? 👉 Entre no nosso Discord!",
             "community_line_2": "Conteúdos úteis e benefícios exclusivos são atualizados somente na comunidade.",
             "community_link_label": "🔗 Link de convite:",
             "community_url": "https://discord.gg/FhSaQfq6rJ",
         },
         "spanish": {
+            "promotion_line_1": "📱 ¡Dale un descanso a tu móvil sin detener el juego! Prueba UgPhone Cloud Phone y mantén tu juego funcionando en la nube las 24 horas.",
+            "promotion_link_text": "🎁 Obtén una prueba gratis de 4 horas de UgPhone Cloud Phone",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "¿Quieres más beneficios, guías de juegos y las últimas novedades? 👉 ¡Únete a nuestro Discord!",
             "community_line_2": "Los mejores consejos y beneficios exclusivos se actualizan solo en la comunidad.",
             "community_link_label": "🔗 Enlace de invitación:",
             "community_url": "https://discord.gg/FhSaQfq6rJ",
         },
         "thai": {
+            "promotion_line_1": "📱 ให้มือถือพัก แต่เกมไม่หยุด! ลอง UgPhone Cloud Phone เพื่อให้เกมทำงานบนคลาวด์ตลอด 24 ชั่วโมง",
+            "promotion_link_text": "🎁 รับสิทธิ์ทดลองใช้ฟรี UgPhone Cloud Phone 4 ชั่วโมง",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "อยากรับสิทธิพิเศษ คู่มือเกม และข่าวสารล่าสุดเพิ่มเติมไหม? 👉 เข้าร่วม Discord ของเรา!",
             "community_line_2": "เคล็ดลับและสิทธิพิเศษเฉพาะจะอัปเดตภายในชุมชนเท่านั้น",
             "community_link_label": "🔗 ลิงก์เชิญ:",
             "community_url": "https://discord.gg/ugphone-official",
         },
         "indonesian": {
+            "promotion_line_1": "📱 Istirahatkan ponsel, game tetap berjalan! Coba UgPhone Cloud Phone agar game terus berjalan di cloud selama 24 jam.",
+            "promotion_link_text": "🎁 Klaim uji coba gratis UgPhone Cloud Phone selama 4 jam",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "Ingin mendapatkan lebih banyak benefit, panduan game, dan info terbaru? 👉 Bergabunglah dengan Discord kami!",
             "community_line_2": "Tips bermanfaat dan benefit eksklusif hanya diperbarui di dalam komunitas.",
             "community_link_label": "🔗 Tautan undangan:",
             "community_url": "https://discord.gg/ugphone-official",
         },
         "vietnamese": {
+            "promotion_line_1": "📱 Cho điện thoại nghỉ, game vẫn chạy! Hãy thử UgPhone Cloud Phone để trò chơi hoạt động trên đám mây 24 giờ.",
+            "promotion_link_text": "🎁 Nhận 4 giờ dùng thử UgPhone Cloud Phone miễn phí",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "Bạn muốn nhận thêm quyền lợi, hướng dẫn game và tin tức mới nhất? 👉 Tham gia Discord của chúng tôi!",
             "community_line_2": "Nhiều mẹo hữu ích và quyền lợi độc quyền chỉ được cập nhật trong cộng đồng.",
             "community_link_label": "🔗 Liên kết mời:",
             "community_url": "https://discord.gg/ugphone-official",
         },
         "japanese": {
+            "promotion_line_1": "📱 スマホを休ませても、ゲームは止まらない！UgPhoneクラウドスマホを試して、ゲームをクラウドで24時間稼働させましょう。",
+            "promotion_link_text": "🎁 UgPhoneクラウドスマホを4時間無料で試す",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "もっと多くの特典、ゲーム攻略、最新情報を入手したいですか？👉 Discordに参加しましょう！",
             "community_line_2": "役立つ情報や限定特典はコミュニティ内でのみ更新されます。",
             "community_link_label": "🔗 招待リンク：",
             "community_url": "https://discord.gg/ugphone-official",
         },
         "korean": {
+            "promotion_line_1": "📱 휴대폰은 쉬어도 게임은 멈추지 않아요! UgPhone 클라우드폰으로 게임을 클라우드에서 24시간 실행해 보세요.",
+            "promotion_link_text": "🎁 UgPhone 클라우드폰 4시간 무료 체험 받기",
+            "promotion_url": "https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum",
             "community_line_1": "더 많은 혜택, 게임 공략, 최신 소식을 원하시나요? 👉 Discord에 참여하세요!",
             "community_line_2": "유용한 정보와 전용 혜택은 커뮤니티에서만 업데이트됩니다.",
             "community_link_label": "🔗 초대 링크:",
@@ -607,6 +634,8 @@ def verify_built_docx(output_path: Path, expected_images, labels: dict):
 
     document_text = "\n".join(paragraph.text for paragraph in built_doc.paragraphs)
     for required_text in (
+        labels["promotion_line_1"],
+        labels["promotion_link_text"],
         labels["community_line_1"],
         labels["community_line_2"],
         labels["community_link_label"],
@@ -622,6 +651,13 @@ def verify_built_docx(output_path: Path, expected_images, labels: dict):
     }
     if labels["community_url"] not in hyperlink_targets:
         raise ValueError("Generated DOCX community invitation URL is not a clickable external hyperlink.")
+    if labels["promotion_url"] not in hyperlink_targets:
+        raise ValueError("Generated DOCX UgPhone promotion URL is not a clickable external hyperlink.")
+
+    promotion_index = document_text.find(labels["promotion_line_1"])
+    community_index = document_text.find(labels["community_line_1"])
+    if promotion_index < 0 or community_index < 0 or promotion_index >= community_index:
+        raise ValueError("Generated DOCX UgPhone promotion must appear before the Discord invitation.")
 
     built_images = extract_source_images(output_path)
     if len(built_images) != len(expected_images):
@@ -709,8 +745,16 @@ def add_hyperlink(paragraph, text: str, url: str):
 
 
 def add_community_invitation(doc: Document, labels: dict):
+    promotion = doc.add_paragraph()
+    set_paragraph_spacing(promotion, before=14, after=4, line=1.25)
+    set_run_font(promotion.add_run(labels["promotion_line_1"]), bold=True)
+
+    promotion_link = doc.add_paragraph()
+    set_paragraph_spacing(promotion_link, before=0, after=10, line=1.25)
+    add_hyperlink(promotion_link, labels["promotion_link_text"], labels["promotion_url"])
+
     first = doc.add_paragraph()
-    set_paragraph_spacing(first, before=14, after=4, line=1.25)
+    set_paragraph_spacing(first, before=0, after=4, line=1.25)
     set_run_font(first.add_run(labels["community_line_1"]), bold=True)
 
     second = doc.add_paragraph()

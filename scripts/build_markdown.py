@@ -45,8 +45,11 @@ def markdown_alt(value: str) -> str:
 
 def render_community_invitation(labels: dict) -> str:
     url = labels["community_url"]
+    promotion_url = labels["promotion_url"]
     return "\n\n".join(
         [
+            f'**{labels["promotion_line_1"]}**',
+            f'[{labels["promotion_link_text"]}]({promotion_url})',
             f'**{labels["community_line_1"]}**',
             labels["community_line_2"],
             f'{labels["community_link_label"]} [{url}]({url})',
@@ -211,6 +214,8 @@ def verify_markdown(output_path: Path, source_images, assets_dir: Path | None, l
     if not re.search(rf"^##\s+{re.escape(labels['conclusion'])}\s*$", text, re.MULTILINE):
         raise ValueError("Generated Markdown is missing the language-appropriate conclusion heading.")
     for required_text in (
+        labels["promotion_line_1"],
+        labels["promotion_link_text"],
         labels["community_line_1"],
         labels["community_line_2"],
         labels["community_link_label"],
@@ -220,6 +225,11 @@ def verify_markdown(output_path: Path, source_images, assets_dir: Path | None, l
     url = labels["community_url"]
     if f"[{url}]({url})" not in text:
         raise ValueError("Generated Markdown is missing the correct community invitation link.")
+    promotion_url = labels["promotion_url"]
+    if f'[{labels["promotion_link_text"]}]({promotion_url})' not in text:
+        raise ValueError("Generated Markdown is missing the correct UgPhone trial promotion link.")
+    if text.find(labels["promotion_line_1"]) >= text.find(labels["community_line_1"]):
+        raise ValueError("Generated Markdown UgPhone promotion must appear before the Discord invitation.")
     if source_images:
         if assets_dir is None:
             raise ValueError("Generated Markdown is missing its image assets directory.")

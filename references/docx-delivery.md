@@ -70,8 +70,9 @@ python scripts/build_docx.py --article-package article.md --source-docx source.d
 - Rejects missing, duplicated, swapped, or out-of-range source-image markers.
 - Applies mapped image-plan alt text to the corresponding Word image metadata.
 - Normalizes a conclusion heading such as `Conclusion + CTA`, `结语与 CTA`, or `結語與 CTA` to a clean language-appropriate conclusion title while keeping the CTA paragraph.
-- Appends a localized Discord community invitation after the conclusion CTA. English uses `https://discord.gg/BABNkz9RuE`; Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/ugphone-official`.
-- Writes the visible Discord URL as a clickable external Word hyperlink and verifies that hyperlink after reopening the document.
+- Appends a localized two-line UgPhone promotion after the conclusion CTA and immediately before the Discord invitation. Its second line is a clickable localized “4-hour free trial” link to `https://www.ugphone.com/toc-page/promotion/#/r?partner_id=74b4520f-8eed-4581-b3aa-2ca5032179eb&invitation_codesRUwum`.
+- Appends the localized Discord community invitation after that promotion. English uses `https://discord.gg/BABNkz9RuE`; Portuguese and Spanish use `https://discord.gg/FhSaQfq6rJ`; the other supported languages use `https://discord.gg/ugphone-official`.
+- Writes both the UgPhone trial CTA and visible Discord URL as clickable external Word hyperlinks and verifies their order and targets after reopening the document.
 - Reopens the generated `.docx` and verifies its image count and image binary order before reporting success.
 
 ## Guardrails
